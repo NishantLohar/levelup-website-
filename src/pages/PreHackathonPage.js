@@ -52,47 +52,72 @@ const PreHackathonPage = () => {
         };
     }, []);
 
-    const activities = [
-        { date: '01/11/26', day: 'Sunday', title: 'Workshop 1', type: 'Big', completion: 800, win: 1500 },
-        { date: '03/11/26', day: 'Tuesday', title: 'LinkedIn Post', type: 'Small', completion: 100, win: 200 },
-        { date: '07/11/26', day: 'Saturday', title: 'Weekly Chat 1', type: 'Medium', completion: 500, win: 0 },
-        { date: '10/11/26', day: 'Tuesday', title: 'Quiz 1', type: 'Small', completion: 100, win: 200 },
-        { date: '14/11/26', day: 'Saturday', title: 'Meme war', type: 'Medium', completion: 500, win: 800 },
-        { date: '15/11/26', day: 'Sunday', title: 'Fake product Launch', type: 'Big', completion: 800, win: 1500 },
-        { date: '19/11/26', day: 'Thursday', title: 'Drop your playlist', type: 'Small', completion: 100, win: 200 },
-        { date: '21/11/26', day: 'Saturday', title: 'Most complex "Hello world"', type: 'Medium', completion: 500, win: 800 },
-        { date: '24/11/26', day: 'Tuesday', title: 'The $1000 rock pitch', type: 'Small', completion: 100, win: 200 },
-        { date: '28/11/26', day: 'Saturday', title: 'Cold mail for your dream job', type: 'Medium', completion: 500, win: 800 },
-        { date: '29/11/26', day: 'Sunday', title: 'Workshop 2', type: 'Big', completion: 800, win: 1500 },
-        { date: '01/12/26', day: 'Tuesday', title: 'Drop your first project repo from GitHub', type: 'Small', completion: 100, win: 200 },
-        { date: '05/12/26', day: 'Saturday', title: 'Hacker vs Machine', type: 'Medium', completion: 500, win: 800 },
-        { date: '09/12/26', day: 'Wednesday', title: 'Push notification trap', type: 'Small', completion: 100, win: 200 },
-        { date: '12/12/26', day: 'Saturday', title: 'Explain to me like i am a 80 year old', type: 'Medium', completion: 500, win: 800 },
-        { date: '13/12/26', day: 'Sunday', title: 'Cook a recipe', type: 'Medium', completion: 500, win: 800 },
-        { date: '16/12/26', day: 'Wednesday', title: '5 word billboard on Time Sqaure', type: 'Small', completion: 100, win: 200 },
-        { date: '19/12/26', day: 'Saturday', title: 'Weekly chat 2', type: 'Medium', completion: 500, win: 0 },
-        { date: '20/12/26 - 26/12/26', day: 'Sun-Sat', title: 'HackSpace', type: 'Big', completion: 10000, win: 50000 },
-        { date: '28/12/26', day: 'Monday', title: 'GIF reaction war', type: 'Small', completion: 100, win: 200 },
-        { date: '01/01/27', day: 'Friday', title: '2 Truth, 1 Lie', type: 'Small', completion: 100, win: 200 },
-        { date: '02/01/27', day: 'Saturday', title: 'What ifs', type: 'Medium', completion: 500, win: 800 },
-        { date: '05/01/27', day: 'Tuesday', title: 'Start, stop, continue', type: 'Small', completion: 100, win: 0 },
-        { date: '09/01/27', day: 'Saturday', title: 'Weekly chat 3', type: 'Medium', completion: 500, win: 0 },
-        { date: '10/01/27', day: 'Sunday', title: 'Become a tutor', type: 'Big', completion: 800, win: 1500 },
-        { date: '14/01/27', day: 'Thursday', title: 'Quiz 2', type: 'Small', completion: 100, win: 200 },
-        { date: '16/01/27', day: 'Saturday', title: 'Explain to me like i am a 10 year old', type: 'Medium', completion: 500, win: 800 },
-        { date: '19/01/27', day: 'Tuesday', title: 'Quiz 3', type: 'Small', completion: 100, win: 200 },
-        { date: '23/01/27', day: 'Saturday', title: 'Crisis PR', type: 'Medium', completion: 500, win: 800 },
-        { date: '24/01/27', day: 'Sunday', title: 'Workshop 3', type: 'Big', completion: 800, win: 1500 },
-        { date: '26/01/27', day: 'Tuesday', title: 'RST', type: 'Small', completion: 100, win: 200 },
-        { date: '30/01/27', day: 'Saturday', title: 'Elevated Pitch', type: 'Medium', completion: 500, win: 800 },
-        { date: '02/02/27', day: 'Tuesday', title: 'The missing piece', type: 'Small', completion: 100, win: 200 },
-        { date: '06/02/27', day: 'Saturday', title: 'Re-launch', type: 'Medium', completion: 500, win: 800 },
-        { date: '07/02/27', day: 'Sunday', title: 'Boss fight', type: 'Big', completion: 800, win: 1500 },
-        { date: '10/02/27', day: 'Wednesday', title: 'Quiz 4', type: 'Small', completion: 100, win: 200 },
-        { date: '13/02/27', day: 'Saturday', title: 'GTM', type: 'Medium', completion: 500, win: 800 },
-        { date: '16/02/27', day: 'Tuesday', title: 'Unpopular opinion', type: 'Small', completion: 100, win: 200 },
-        { date: '21/02/27', day: 'Sunday', title: 'Workshop 4', type: 'Big', completion: 800, win: 1500 },
-        { date: '27/02/27', day: 'Saturday', title: 'Weekly Chat 4', type: 'Medium', completion: 500, win: 0 }
+    const defaultActivities = [
+        {
+            id: 'weekly_chat_1',
+            date: '01/12/26',
+            day: 'Tuesday',
+            title: 'Weekly Chat 1',
+            type: 'Medium',
+            description: 'Weekly community catchup & strategy chat on Google Meet',
+            platform: 'Gmeet',
+            completion: 500,
+            win: 0,
+            is_registered: false,
+            is_claimed: false
+        },
+        {
+            id: 'linkedin_post',
+            date: '02/12/26',
+            day: 'Wednesday',
+            title: 'LinkedIn Post',
+            type: 'Small',
+            description: "Posting event template on LinkedIn titled 'Hey i am attending Uprise hackathon 2027'",
+            platform: 'LinkedIn',
+            completion: 100,
+            win: 200,
+            is_registered: false,
+            is_claimed: false
+        },
+        {
+            id: 'workshop_1',
+            date: '05/12/26',
+            day: 'Saturday',
+            title: 'Workshop 1',
+            type: 'Big',
+            description: 'Hands-on tech workshop streamed live via Streamyard',
+            platform: 'Streamyard',
+            completion: 800,
+            win: 1500,
+            is_registered: false,
+            is_claimed: false
+        },
+        {
+            id: 'quiz_1',
+            date: '07/12/26',
+            day: 'Monday',
+            title: 'Quiz 1',
+            type: 'Small',
+            description: 'Interactive technical and general quiz on the Student Dashboard',
+            platform: 'Student Dashboard',
+            completion: 100,
+            win: 200,
+            is_registered: false,
+            is_claimed: false
+        },
+        {
+            id: 'meme_war',
+            date: '11/12/26',
+            day: 'Friday',
+            title: 'Meme war',
+            type: 'Medium',
+            description: 'Create memes on trending topics, one with most laugh emoji wins',
+            platform: 'Discord',
+            completion: 500,
+            win: 800,
+            is_registered: false,
+            is_claimed: false
+        }
     ];
 
     // User Authentication & XP Claim State
@@ -109,14 +134,131 @@ const PreHackathonPage = () => {
     const [isProblemModalOpen, setIsProblemModalOpen] = useState(false);
     const [toastMsg, setToastMsg] = useState(null);
 
-    // Carousel and Quiz Modal State
-
-    // 404 Hunt State
-
-    // Pre-Hackathon Tasks Share Modal & Copy State
+    // Pre-Hackathon Activities State
+    const [activitiesList, setActivitiesList] = useState(defaultActivities);
+    const [codeInputs, setCodeInputs] = useState({});
+    const [loadingRegister, setLoadingRegister] = useState({});
+    const [loadingCode, setLoadingCode] = useState({});
+    const [codeError, setCodeError] = useState({});
 
     // Active User Problem Statement Claim
     const [userClaim, setUserClaim] = useState(null);
+
+    // Sync activities and user status
+    useEffect(() => {
+        const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://account.levelupevents.in';
+        const emailParam = currentUser?.email ? `?email=${encodeURIComponent(currentUser.email)}` : '';
+        fetch(`${API_BASE_URL}/api/v1/uprise/prehackathon-activities${emailParam}`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.success && data.activities && data.activities.length > 0) {
+                    setActivitiesList(data.activities.map(a => ({
+                        id: a.id,
+                        date: a.date,
+                        day: a.day,
+                        title: a.title,
+                        type: a.type,
+                        description: a.description,
+                        platform: a.platform,
+                        completion: a.completion_xp,
+                        win: a.winning_xp,
+                        is_registered: a.is_registered,
+                        is_claimed: a.is_claimed
+                    })));
+                }
+            })
+            .catch(err => console.log('Error fetching prehackathon activities:', err));
+    }, [currentUser?.email]);
+
+    const handleRegisterActivity = async (activity) => {
+        if (!currentUser?.email) {
+            setIsLoginModalOpen(true);
+            return;
+        }
+        setLoadingRegister(prev => ({ ...prev, [activity.id]: true }));
+        const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://account.levelupevents.in';
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/v1/uprise/register-activity`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: currentUser.email,
+                    activity_id: activity.id,
+                    name: currentUser.full_name || currentUser.name || '',
+                    contact: currentUser.contact || currentUser.phone_number || '',
+                    organization: currentUser.organization || currentUser.college || ''
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                setActivitiesList(prev => prev.map(a => a.id === activity.id ? { ...a, is_registered: true } : a));
+                setToastMsg(data.message || `Registered for ${activity.title}! Check your email.`);
+                setTimeout(() => setToastMsg(null), 5000);
+            } else {
+                setToastMsg(data.error || 'Failed to register for activity');
+                setTimeout(() => setToastMsg(null), 4000);
+            }
+        } catch (err) {
+            console.error('Registration error:', err);
+            setToastMsg('Network error while registering');
+            setTimeout(() => setToastMsg(null), 4000);
+        } finally {
+            setLoadingRegister(prev => ({ ...prev, [activity.id]: false }));
+        }
+    };
+
+    const handleSubmitCode = async (activity) => {
+        if (!currentUser?.email) {
+            setIsLoginModalOpen(true);
+            return;
+        }
+        const code = (codeInputs[activity.id] || '').trim();
+        if (!code || code.length < 4) {
+            setCodeError(prev => ({ ...prev, [activity.id]: 'Please enter 4-digit code' }));
+            return;
+        }
+        setCodeError(prev => ({ ...prev, [activity.id]: null }));
+        setLoadingCode(prev => ({ ...prev, [activity.id]: true }));
+
+        const API_BASE_URL = process.env.REACT_APP_API_URL || 'https://account.levelupevents.in';
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/v1/uprise/submit-activity-code`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    email: currentUser.email,
+                    activity_id: activity.id,
+                    code: code
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                setActivitiesList(prev => prev.map(a => a.id === activity.id ? { ...a, is_claimed: true, is_registered: true } : a));
+                if (data.total_xp !== undefined) {
+                    setCurrentUser(prev => {
+                        const updated = { ...prev, total_xp: data.total_xp };
+                        try {
+                            if (localStorage.getItem('uprise_user') || localStorage.getItem('uprise_remember_me') !== 'false') {
+                                localStorage.setItem('uprise_user', JSON.stringify(updated));
+                            } else {
+                                sessionStorage.setItem('uprise_user', JSON.stringify(updated));
+                            }
+                        } catch(e) {}
+                        return updated;
+                    });
+                }
+                setToastMsg(data.message || `+${activity.completion} XP Claimed!`);
+                setTimeout(() => setToastMsg(null), 5000);
+            } else {
+                setCodeError(prev => ({ ...prev, [activity.id]: data.error || 'Invalid code' }));
+            }
+        } catch (err) {
+            console.error('Code submit error:', err);
+            setCodeError(prev => ({ ...prev, [activity.id]: 'Network error submitting code' }));
+        } finally {
+            setLoadingCode(prev => ({ ...prev, [activity.id]: false }));
+        }
+    };
 
     // Sync status & active problem statement claim from SaaS API on mount
     useEffect(() => {
@@ -296,39 +438,138 @@ const PreHackathonPage = () => {
                         />
 
                         {/* Activities Table */}
-                        <div className="text-center mb-16">
+                        <div className="text-center mb-12">
+                            <div className="inline-block px-4 py-1 border border-gold text-gold font-heading text-xs tracking-[0.2em] mb-4 uppercase">
+                                DECEMBER 2026 CALENDAR
+                            </div>
                             <h3 className="text-4xl md:text-5xl text-white font-black mb-4 tracking-tighter uppercase">
                                 PRE-HACKATHON <span className="text-gold">ACTIVITIES</span>
                             </h3>
-                            <p className="text-lightgrey tracking-[0.2em] font-heading uppercase text-sm">EARN XP. CLIMB THE LEADERBOARD. SURVIVE THE GAUNTLET.</p>
+                            <p className="text-lightgrey tracking-[0.2em] font-heading uppercase text-sm">
+                                REGISTER &bull; ATTEND &bull; ENTER 4-DIGIT CODE &bull; EARN XP
+                            </p>
                         </div>
 
-                        <div className="glass-card border border-gold/20 p-2 relative sharp overflow-hidden">
-                            <div className="overflow-x-auto custom-scrollbar h-[800px] relative">
+                        <div className="glass-card border border-gold/30 p-2 sm:p-4 relative sharp overflow-hidden gold-glow mb-12">
+                            <div className="overflow-x-auto custom-scrollbar relative">
                                 <table className="w-full text-left border-collapse whitespace-nowrap text-sm lg:text-base">
                                     <thead className="sticky top-0 bg-pitchblack/95 z-20 shadow-md">
-                                        <tr className="border-b border-gold/30 text-gold font-heading tracking-widest uppercase">
-                                            <th className="p-5 font-bold">Activity Title</th>
-                                            <th className="p-5 font-bold text-center">Type</th>
-                                            <th className="p-5 font-bold text-center">Completion XP</th>
-                                            <th className="p-5 font-bold text-center">Winning XP</th>
+                                        <tr className="border-b border-gold/30 text-gold font-heading tracking-widest uppercase text-xs sm:text-sm">
+                                            <th className="p-4 sm:p-5 font-bold">Date & Day</th>
+                                            <th className="p-4 sm:p-5 font-bold">Activity</th>
+                                            <th className="p-4 sm:p-5 font-bold text-center">Type</th>
+                                            <th className="p-4 sm:p-5 font-bold text-center">Platform</th>
+                                            <th className="p-4 sm:p-5 font-bold text-center">XP Reward</th>
+                                            <th className="p-4 sm:p-5 font-bold text-center">Registration</th>
+                                            <th className="p-4 sm:p-5 font-bold text-center">Code & Claim XP</th>
                                         </tr>
                                     </thead>
                                     <tbody className="divide-y divide-lightgrey/10 font-grotesk text-lightgrey bg-obsidian">
-                                        {activities.map((act, index) => (
-                                            <tr key={index} className="hover:bg-gold/5 transition-colors duration-200">
-                                                <td className="p-5 font-bold text-white truncate max-w-[200px] lg:max-w-[400px]" title={act.title}>{act.title}</td>
-                                                <td className="p-5 text-center">
-                                                    <span className={`px-3 py-1 text-xs tracking-wider uppercase font-bold border ${
-                                                        act.type === 'Big' ? 'border-[#E63946] text-[#E63946]' :
-                                                        act.type === 'Medium' ? 'border-gold text-gold' :
-                                                        'border-blue-400 text-blue-400'
+                                        {activitiesList.map((act) => (
+                                            <tr key={act.id} className="hover:bg-gold/5 transition-colors duration-200">
+                                                {/* Date & Day */}
+                                                <td className="p-4 sm:p-5 font-bold text-white whitespace-nowrap">
+                                                    <span className="text-gold font-mono">{act.date}</span>
+                                                    <span className="block text-xs text-lightgrey/70 font-normal">{act.day}</span>
+                                                </td>
+
+                                                {/* Title & Description */}
+                                                <td className="p-4 sm:p-5 max-w-[280px] lg:max-w-[360px]">
+                                                    <div className="font-bold text-white text-base leading-snug">{act.title}</div>
+                                                    {act.description && (
+                                                        <div className="text-xs text-lightgrey/80 truncate mt-1" title={act.description}>
+                                                            {act.description}
+                                                        </div>
+                                                    )}
+                                                </td>
+
+                                                {/* Type */}
+                                                <td className="p-4 sm:p-5 text-center">
+                                                    <span className={`px-2.5 py-1 text-xs tracking-wider uppercase font-bold border sharp ${
+                                                        act.type === 'Big' ? 'border-[#E63946] text-[#E63946] bg-[#E63946]/10' :
+                                                        act.type === 'Medium' ? 'border-gold text-gold bg-gold/10' :
+                                                        'border-cyan-400 text-cyan-400 bg-cyan-400/10'
                                                     }`}>
                                                         {act.type}
                                                     </span>
                                                 </td>
-                                                <td className="p-5 text-center text-white font-heading font-bold">{act.completion.toLocaleString()} XP</td>
-                                                <td className="p-5 text-center text-gold font-heading font-bold">{act.win > 0 ? `+${act.win.toLocaleString()} XP` : '-'}</td>
+
+                                                {/* Platform */}
+                                                <td className="p-4 sm:p-5 text-center">
+                                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-pitchblack border border-lightgrey/30 text-white text-xs font-mono font-medium sharp shadow-sm">
+                                                        <span>{act.platform}</span>
+                                                    </span>
+                                                </td>
+
+                                                {/* XP Reward */}
+                                                <td className="p-4 sm:p-5 text-center">
+                                                    <div className="text-gold font-heading font-black text-base">+{act.completion.toLocaleString()} XP</div>
+                                                    {act.win > 0 && (
+                                                        <div className="text-[11px] text-green-400 font-mono tracking-wide">+{act.win.toLocaleString()} XP Bonus</div>
+                                                    )}
+                                                </td>
+
+                                                {/* Registration Button */}
+                                                <td className="p-4 sm:p-5 text-center">
+                                                    {act.is_registered ? (
+                                                        <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-emerald-500/15 text-emerald-400 border border-emerald-500/50 text-xs font-heading font-bold uppercase tracking-wider sharp">
+                                                            <span>✓</span>
+                                                            <span>REGISTERED</span>
+                                                        </span>
+                                                    ) : (
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => handleRegisterActivity(act)}
+                                                            disabled={loadingRegister[act.id]}
+                                                            className="px-5 py-2 bg-gold hover:bg-white text-pitchblack font-heading font-black text-xs uppercase tracking-wider sharp transition-all shadow-[0_0_12px_rgba(212,175,55,0.35)] hover:shadow-[0_0_18px_#FFFFFF] cursor-pointer disabled:opacity-50"
+                                                        >
+                                                            {loadingRegister[act.id] ? 'REGISTERING...' : 'REGISTER'}
+                                                        </button>
+                                                    )}
+                                                </td>
+
+                                                {/* Code Column */}
+                                                <td className="p-4 sm:p-5 text-center">
+                                                    {act.is_claimed ? (
+                                                        <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-gold/15 text-gold border border-gold/60 text-xs font-heading font-bold uppercase tracking-wider sharp gold-glow">
+                                                            <span>⚡</span>
+                                                            <span>CLAIMED (+{act.completion} XP)</span>
+                                                        </div>
+                                                    ) : (
+                                                        <div className="inline-flex flex-col items-center">
+                                                            <div className="flex items-center gap-2">
+                                                                <input
+                                                                    type="text"
+                                                                    maxLength="4"
+                                                                    placeholder="4-DIGIT"
+                                                                    value={codeInputs[act.id] || ''}
+                                                                    onChange={(e) => {
+                                                                        const val = e.target.value.replace(/\D/g, '').slice(0, 4);
+                                                                        setCodeInputs(prev => ({ ...prev, [act.id]: val }));
+                                                                        if (codeError[act.id]) setCodeError(prev => ({ ...prev, [act.id]: null }));
+                                                                    }}
+                                                                    onKeyDown={(e) => {
+                                                                        if (e.key === 'Enter') handleSubmitCode(act);
+                                                                    }}
+                                                                    className="w-20 px-2 py-1.5 bg-pitchblack border border-gold/50 text-center text-xs font-mono font-bold text-gold tracking-widest focus:border-gold focus:outline-none sharp uppercase placeholder:text-lightgrey/40 placeholder:font-normal placeholder:tracking-normal"
+                                                                />
+                                                                <button
+                                                                    type="button"
+                                                                    onClick={() => handleSubmitCode(act)}
+                                                                    disabled={loadingCode[act.id] || (codeInputs[act.id] || '').length < 4}
+                                                                    className="px-3.5 py-1.5 bg-gold/15 hover:bg-gold text-gold hover:text-pitchblack border border-gold/70 font-heading font-black text-xs uppercase tracking-wider sharp transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap"
+                                                                >
+                                                                    {loadingCode[act.id] ? 'CHECKING...' : 'SUBMIT'}
+                                                                </button>
+                                                            </div>
+                                                            {codeError[act.id] && (
+                                                                <div className="text-[11px] text-[#E63946] font-mono mt-1 font-semibold max-w-[170px] text-center leading-tight">
+                                                                    {codeError[act.id]}
+                                                                </div>
+                                                            )}
+                                                        </div>
+                                                    )}
+                                                </td>
                                             </tr>
                                         ))}
                                     </tbody>

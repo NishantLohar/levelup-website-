@@ -1,47 +1,13 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const PreHackathon = () => {
   const activities = [
-    { title: 'Workshop 1', type: 'Big', xp: '800 XP' },
-    { title: 'LinkedIn Post', type: 'Small', xp: '100 XP' },
-    { title: 'Weekly Chat 1', type: 'Medium', xp: '500 XP' },
-    { title: 'Quiz 1', type: 'Small', xp: '100 XP' },
-    { title: 'Meme war', type: 'Medium', xp: '500 XP' },
-    { title: 'Fake product Launch', type: 'Big', xp: '800 XP' },
-    { title: 'Drop your playlist', type: 'Small', xp: '100 XP' },
-    { title: 'Most complex "Hello world"', type: 'Medium', xp: '500 XP' },
-    { title: 'The $1000 rock pitch', type: 'Small', xp: '100 XP' },
-    { title: 'Cold mail for your dream job', type: 'Medium', xp: '500 XP' },
-    { title: 'Workshop 2', type: 'Big', xp: '800 XP' },
-    { title: 'Drop your first project repo from GitHub', type: 'Small', xp: '100 XP' },
-    { title: 'Hacker vs Machine', type: 'Medium', xp: '500 XP' },
-    { title: 'Push notification trap', type: 'Small', xp: '100 XP' },
-    { title: 'Explain to me like i am a 80 year old', type: 'Medium', xp: '500 XP' },
-    { title: 'Cook a recipe', type: 'Medium', xp: '500 XP' },
-    { title: '5 word billboard on Time Sqaure', type: 'Small', xp: '100 XP' },
-    { title: 'Weekly chat 2', type: 'Medium', xp: '500 XP' },
-    { title: 'HackSpace', type: 'Big', xp: '10,000 XP' },
-    { title: 'GIF reaction war', type: 'Small', xp: '100 XP' },
-    { title: '2 Truth, 1 Lie', type: 'Small', xp: '100 XP' },
-    { title: 'What ifs', type: 'Medium', xp: '500 XP' },
-    { title: 'Start, stop, continue', type: 'Small', xp: '100 XP' },
-    { title: 'Weekly chat 3', type: 'Medium', xp: '500 XP' },
-    { title: 'Become a tutor', type: 'Big', xp: '800 XP' },
-    { title: 'Quiz 2', type: 'Small', xp: '100 XP' },
-    { title: 'Explain to me like i am a 10 year old', type: 'Medium', xp: '500 XP' },
-    { title: 'Quiz 3', type: 'Small', xp: '100 XP' },
-    { title: 'Crisis PR', type: 'Medium', xp: '500 XP' },
-    { title: 'Workshop 3', type: 'Big', xp: '800 XP' },
-    { title: 'RST', type: 'Small', xp: '100 XP' },
-    { title: 'Elevated Pitch', type: 'Medium', xp: '500 XP' },
-    { title: 'The missing piece', type: 'Small', xp: '100 XP' },
-    { title: 'Re-launch', type: 'Medium', xp: '500 XP' },
-    { title: 'Boss fight', type: 'Big', xp: '800 XP' },
-    { title: 'Quiz 4', type: 'Small', xp: '100 XP' },
-    { title: 'GTM', type: 'Medium', xp: '500 XP' },
-    { title: 'Unpopular opinion', type: 'Small', xp: '100 XP' },
-    { title: 'Workshop 4', type: 'Big', xp: '800 XP' },
-    { title: 'Weekly Chat 4', type: 'Medium', xp: '500 XP' }
+    { date: '01/12/26', day: 'Tuesday', title: 'Weekly Chat 1', type: 'Medium', platform: 'Gmeet', xp: '500 XP', win: '' },
+    { date: '02/12/26', day: 'Wednesday', title: 'LinkedIn Post', type: 'Small', platform: 'LinkedIn', xp: '100 XP', win: '+200 XP' },
+    { date: '05/12/26', day: 'Saturday', title: 'Workshop 1', type: 'Big', platform: 'Streamyard', xp: '800 XP', win: '+1500 XP' },
+    { date: '07/12/26', day: 'Monday', title: 'Quiz 1', type: 'Small', platform: 'Student Dashboard', xp: '100 XP', win: '+200 XP' },
+    { date: '11/12/26', day: 'Friday', title: 'Meme war', type: 'Medium', platform: 'Discord', xp: '500 XP', win: '+800 XP' }
   ];
 
   return (
@@ -61,7 +27,7 @@ const PreHackathon = () => {
                   </p>
                   
                   <p className="text-lightgrey/80 font-grotesk text-base leading-relaxed mb-8">
-                      To earn your spot in the arena, you must survive the 4-month Pre-Hackathon Activity Calendar. This isn't just a filter—it's a launchpad. By participating, all 10,000 hackers stand a chance to win prizes, earn real money, and level up their skills through high-stakes challenges.
+                      To earn your spot in the arena, you must participate in our Pre-Hackathon Activity Calendar. Register for events, attend live sessions, claim your 4-digit code XP, and level up your skills through high-stakes challenges.
                   </p>
                   
                   <div className="grid grid-cols-2 gap-6 mb-8">
@@ -77,40 +43,66 @@ const PreHackathon = () => {
                       </div>
                   </div>
 
-                  <a href="#arena" className="sharp bg-gold bright hover:bg-white text-pitchblack font-heading font-bold py-4 px-8 inline-block transition-all duration-300 tracking-widest text-sm hover:shadow-[0_0_20px_#FFFFFF]">
-                      VIEW LIVE LEADERBOARD
-                  </a>
+                  <div className="flex flex-wrap items-center gap-4">
+                      <Link to="/pre-hackathon" className="sharp bg-gold bright hover:bg-white text-pitchblack font-heading font-bold py-4 px-8 inline-block transition-all duration-300 tracking-widest text-sm hover:shadow-[0_0_20px_#FFFFFF]">
+                          REGISTER FOR ACTIVITIES &rarr;
+                      </Link>
+                      <a href="#arena" className="sharp bg-pitchblack hover:bg-gold/15 text-gold hover:text-white border border-gold/50 font-heading font-bold py-4 px-8 inline-block transition-all duration-300 tracking-widest text-sm">
+                          VIEW LEADERBOARD
+                      </a>
+                  </div>
               </div>
               
               <div className="glass-card border border-gold/30 p-2 relative sharp z-10 gold-glow mt-12 lg:mt-0">
                   <div className="bg-obsidian w-full relative overflow-hidden border border-gold/10">
                       <div className="p-6 border-b border-gold/20 flex justify-between items-center bg-pitchblack/50">
                           <h3 className="text-white font-heading font-bold text-lg tracking-widest">ACTIVITY CALENDAR</h3>
-                          <span className="text-gold text-[10px] sm:text-xs font-heading tracking-[0.2em] border border-gold/50 px-2 py-1">4 MONTHS</span>
+                          <span className="text-gold text-[10px] sm:text-xs font-heading tracking-[0.2em] border border-gold/50 px-2 py-1">DECEMBER 2026</span>
                       </div>
                       
-                      <div className="overflow-x-auto h-[600px] overflow-y-auto custom-scrollbar">
+                      <div className="overflow-x-auto overflow-y-auto custom-scrollbar">
                           <table className="w-full text-left border-collapse whitespace-nowrap">
                               <thead className="sticky top-0 bg-pitchblack/95 z-10">
                                   <tr className="border-b border-gold/30 text-gold font-heading text-xs tracking-widest uppercase">
+                                      <th className="p-4">Date</th>
                                       <th className="p-4">Activity</th>
+                                      <th className="p-4 text-center">Platform</th>
                                       <th className="p-4 text-center">Type</th>
-                                      <th className="p-4 text-right">Base XP</th>
+                                      <th className="p-4 text-right">XP Reward</th>
                                   </tr>
                               </thead>
                               <tbody className="font-grotesk text-sm text-white">
                                   {activities.map((item, idx) => (
                                     <tr key={idx} className="border-b border-lightgrey/10 hover:bg-gold/5 transition-colors group">
+                                        <td className="p-4 font-mono text-gold text-xs">{item.date}</td>
                                         <td className="p-4 font-bold group-hover:text-gold transition-colors">{item.title}</td>
-                                        <td className="p-4 text-center text-lightgrey/70 text-xs tracking-widest uppercase">{item.type}</td>
-                                        <td className="p-4 text-right text-gold font-bold">{item.xp}</td>
+                                        <td className="p-4 text-center">
+                                            <span className="px-2.5 py-0.5 bg-pitchblack border border-lightgrey/20 text-xs font-mono text-lightgrey">
+                                                {item.platform}
+                                            </span>
+                                        </td>
+                                        <td className="p-4 text-center">
+                                            <span className={`px-2 py-0.5 text-[10px] tracking-widest uppercase font-bold border ${
+                                                item.type === 'Big' ? 'border-[#E63946] text-[#E63946]' :
+                                                item.type === 'Medium' ? 'border-gold text-gold' :
+                                                'border-cyan-400 text-cyan-400'
+                                            }`}>
+                                                {item.type}
+                                            </span>
+                                        </td>
+                                        <td className="p-4 text-right text-gold font-bold">
+                                            {item.xp}
+                                            {item.win && <span className="block text-[10px] text-green-400">{item.win}</span>}
+                                        </td>
                                     </tr>
                                   ))}
                               </tbody>
                           </table>
                       </div>
                       <div className="p-4 border-t border-gold/20 text-center bg-pitchblack/50">
-                          <p className="text-lightgrey/50 text-[10px] font-heading tracking-widest uppercase">SCROLL TO VIEW ALL ACTIVITIES</p>
+                          <Link to="/pre-hackathon" className="text-gold text-xs font-heading font-bold tracking-widest uppercase hover:underline">
+                              CLICK HERE TO REGISTER &amp; CLAIM XP WITH CODE &rarr;
+                          </Link>
                       </div>
                   </div>
               </div>
