@@ -146,10 +146,10 @@ const Leaderboard = ({ initialBoard, isStandalone = false }) => {
 
     return (
         <tr key={row.rank} className={classes}>
-            <td className={`p-6 font-heading ${rankColor}`}>#{row.rank}</td>
-            <td className="p-6 tracking-wide font-bold">{row.name}</td>
-            <td className="p-6 text-lightgrey text-sm tracking-widest uppercase">{row.organization || row.role || 'Participant'}</td>
-            <td className={`p-6 text-right ${scoreColor}`}>{row.total_xp ? `${row.total_xp.toLocaleString()} XP` : '0 XP'}</td>
+            <td className={`p-4 sm:p-6 font-heading whitespace-nowrap ${rankColor}`}>#{row.rank}</td>
+            <td className="p-4 sm:p-6 tracking-wide font-bold whitespace-normal break-words max-w-[240px]">{row.name}</td>
+            <td className="p-4 sm:p-6 text-lightgrey text-xs sm:text-sm tracking-wider uppercase whitespace-normal break-words max-w-[340px]">{row.organization || row.role || 'Participant'}</td>
+            <td className={`p-4 sm:p-6 text-right whitespace-nowrap ${scoreColor}`}>{row.total_xp ? `${row.total_xp.toLocaleString()} XP` : '0 XP'}</td>
         </tr>
     );
   };
@@ -330,13 +330,13 @@ const Leaderboard = ({ initialBoard, isStandalone = false }) => {
 
           <div className="glass-card sharp overflow-hidden border border-gold/30 shadow-[0_0_30px_rgba(0,0,0,0.8)] board-content">
               <div className="overflow-x-auto">
-                  <table className="w-full text-left border-collapse whitespace-nowrap">
+                  <table className="w-full text-left border-collapse">
                       <thead>
                           <tr className="border-b border-gold/30 bg-pitchblack/80 text-gold font-heading text-xs tracking-widest uppercase">
-                              <th className="p-6 w-24">Rank</th>
-                              <th className="p-6">Name</th>
-                              <th className="p-6">Organisation</th>
-                              <th className="p-6 text-right">Score/XP</th>
+                              <th className="p-4 sm:p-6 w-24 whitespace-nowrap">Rank</th>
+                              <th className="p-4 sm:p-6">Name</th>
+                              <th className="p-4 sm:p-6">Organisation</th>
+                              <th className="p-4 sm:p-6 text-right whitespace-nowrap">Score/XP</th>
                           </tr>
                       </thead>
                       <tbody className="font-grotesk font-semibold text-lg text-white">
